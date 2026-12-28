@@ -7,6 +7,7 @@ export interface PlannerInput {
   cookingTime: number;
   energyLevel: string;
   cuisine: string;
+  servingsPerMeal?: number;
   ingredientsAvailable: string[];
 }
 
