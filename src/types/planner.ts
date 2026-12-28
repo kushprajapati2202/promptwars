@@ -3,7 +3,7 @@ export interface PlannerInput {
   budget: number;
   diet: string;
   allergies: string[];
-  healthGoal: string;
+  goal: string;
   cookingTime: number;
   energyLevel: string;
   cuisine: string;

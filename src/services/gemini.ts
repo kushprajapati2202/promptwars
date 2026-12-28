@@ -105,7 +105,7 @@ Your response must be a single VALID JSON object matching the following structur
     "people": ${input.people},
     "budget": ${input.budget},
     "diet": "${input.diet}",
-    "goal": "${input.healthGoal}"
+    "goal": "${input.goal}"
   },
   "mealPlan": {
     "breakfast": {
@@ -247,7 +247,7 @@ Ensure estimatedCost of all grocery items fits under the budget of ${input.budge
 
 // Generates highly custom mock meal plan based on inputs
 const generateMockMealPlan = (input: PlannerInput): PlannerOutput => {
-  const { people, budget, diet, allergies, healthGoal, cookingTime, energyLevel, cuisine, ingredientsAvailable } = input;
+  const { people, budget, diet, allergies, goal, cookingTime, energyLevel, cuisine, ingredientsAvailable } = input;
   
   // Custom meal suggestions based on cuisines and diet
   let breakfastName = "Avocado Toast with Poached Eggs";
@@ -354,7 +354,7 @@ const generateMockMealPlan = (input: PlannerInput): PlannerOutput => {
   const personalization = 95;
   const budgetRatio = estimatedCost / budget;
   const budgetEfficiency = Math.max(0, Math.min(100, Math.round((1 - Math.max(0, budgetRatio - 1)) * 100)));
-  const nutritionRawScore = healthGoal.toLowerCase().includes('weight') ? 92 : 88;
+  const nutritionRawScore = goal.toLowerCase().includes('weight') ? 92 : 88;
   const timeOpt = cookingTime >= 40 ? 90 : 98;
   const wasteRed = 85;
   const explainability = 95;
@@ -367,7 +367,7 @@ const generateMockMealPlan = (input: PlannerInput): PlannerOutput => {
       people,
       budget,
       diet,
-      goal: healthGoal
+      goal: goal
     },
     mealPlan: {
       breakfast: {
@@ -378,7 +378,7 @@ const generateMockMealPlan = (input: PlannerInput): PlannerOutput => {
         protein: 18,
         carbs: 24,
         fat: 16,
-        reason: `Rich in high-quality protein and fats. Perfect for supporting your goal of '${healthGoal}' within a prep limit of ${bTime}.`
+        reason: `Rich in high-quality protein and fats. Perfect for supporting your goal of '${goal}' within a prep limit of ${bTime}.`
       },
       lunch: {
         meal: lunchName,
@@ -459,7 +459,7 @@ const generateMockMealPlan = (input: PlannerInput): PlannerOutput => {
         `✓ Fits budget: Estimated cost of ${estimatedCost} USD is under budget of ${budget} USD.`,
         `✓ Matches diet: 100% compliant with '${diet}' dietary preference.`,
         `✓ Reuses ingredients: Spinach, garlic, onions, and grains are reused across breakfast, lunch, and dinner.`,
-        `✓ Supports health goal: High protein and micronutrients match your '${healthGoal}' target.`,
+        `✓ Supports health goal: High protein and micronutrients match your '${goal}' target.`,
         `✓ Minimizes waste: Predicts leftovers and suggests next-day meal creations.`,
         `✓ Time optimization: Total preparation is within constraints (cooking time: ${cookingTime} mins, energy: ${energyLevel}).`
       ]

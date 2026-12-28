@@ -37,7 +37,7 @@ const formSchema = z.object({
     .refine((val) => !isNaN(Number(val)) && Number(val) > 0, {
       message: "Cooking time must be greater than 0"
     }),
-  healthGoal: z.string().min(1, "Health goal is required"),
+  goal: z.string().min(1, "Health goal is required"),
   energyLevel: z.string().min(1, "Energy level is required"),
   cuisine: z.string().min(1, "Preferred cuisine is required"),
 });
@@ -62,7 +62,7 @@ export default function PlannerForm() {
       budget: "50",
       diet: 'vegetarian',
       cookingTime: "30",
-      healthGoal: 'balanced diet',
+      goal: 'balanced diet',
       energyLevel: 'medium',
       cuisine: 'indian',
     }
@@ -207,7 +207,7 @@ export default function PlannerForm() {
             Health Goal
           </label>
           <select
-            {...register('healthGoal')}
+            {...register('goal')}
             className="w-full p-4 glass-input text-white text-sm appearance-none cursor-pointer"
           >
             <option value="balanced diet" className="bg-zinc-900">Balanced Diet</option>
@@ -216,8 +216,8 @@ export default function PlannerForm() {
             <option value="energy boost" className="bg-zinc-900">Higher Energy Boost</option>
             <option value="low waste" className="bg-zinc-900">Minimize Waste</option>
           </select>
-          {errors.healthGoal && (
-            <p className="text-xs text-red-400 mt-1">{errors.healthGoal.message}</p>
+          {errors.goal && (
+            <p className="text-xs text-red-400 mt-1">{errors.goal.message}</p>
           )}
         </div>
 

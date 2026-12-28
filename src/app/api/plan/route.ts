@@ -13,7 +13,7 @@ const plannerInputSchema = z.object({
   diet: z.string()
     .min(1, "Diet preference cannot be empty"),
   allergies: z.array(z.string()).default([]),
-  healthGoal: z.string()
+  goal: z.string()
     .min(1, "Health goal cannot be empty"),
   cookingTime: z.coerce.number()
     .positive("Cooking time must be greater than 0"),
