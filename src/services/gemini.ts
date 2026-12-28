@@ -242,7 +242,7 @@ Ensure estimatedCost of all grocery items fits under the budget of ${input.budge
   }
 
   // Fallback high-fidelity mock generator
-  return generateMockMealPlan(input);
+  throw new Error('GEMINI_API_KEY is required to generate a meal plan');
 };
 
 // Generates highly custom mock meal plan based on inputs
