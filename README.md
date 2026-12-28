@@ -155,3 +155,6 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key_here
    * `NEXT_PUBLIC_SUPABASE_URL`
    * `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 5. Click **Deploy**. Vercel will build and serve your CookPilot AI application in seconds!
+
+
+> Project memory for this repository is kept in DevMemory.
